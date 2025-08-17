@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Vs Gel Aşkım</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #ffc0cb;
+    margin: 0;
+    padding: 50px;
+    overflow: hidden;
+  }
+  h1 { font-size: 2.5em; margin-bottom: 30px; }
+  .question { font-size: 2em; margin-bottom: 20px; position: relative; z-index: 2; }
+  .mini-question { font-size: 1.2em; margin: 20px 0; }
+  button {
+    padding: 10px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+  }
+  #yes { background-color: #4CAF50; color: white; }
+  #no { background-color: #f44336; color: white; position: relative; }
+  #good { background-color: #4CAF50; color: white; }
+  #bad { background-color: #f44336; color: white; }
+  #loveMessage, #message { font-weight: bold; margin-top: 20px; font-size: 1.3em; display: none; }
+  .heart {
+    position: absolute;
+    font-size: 1.5em;
+    color: #ff69b4;
+    animation: floatUp 4s linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0px); opacity:1;}
+    100% { transform: translateY(-500px); opacity:0;}
+  }
+</style>
+</head>
+<body>
+
+<h1>Ecrin 🤍 Volkan</h1>
+
+<div class="question">Vs gel askimmm</div>
+<button id="yes">Evet</button>
+<button id="no">Hayır</button>
+<div id="loveMessage"></div>
+
+<!-- Mini soru -->
+<div class="mini-question">İyimisin aşkım?</div>
+<button id="good">İyiyim</button>
+<button id="bad">Kötüyüm</button>
+<div id="message"></div>
+
+<script>
+// Uçuşan kalpler
+for(let i=0;i<20;i++){
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerText = '💖';
+  heart.style.left = Math.random()*100 + '%';
+  heart.style.animationDuration = (3 + Math.random()*3) + 's';
+  document.body.appendChild(heart);
+}
+
+// Evet butonu
+document.getElementById('yes').onclick = () => {
+  const loveMsg = document.getElementById('loveMessage');
+  loveMsg.style.display = 'block';
+  loveMsg.innerText = 'Seni seviyorum 💖';
+};
+
+// Hayır butonu
+let noClicks = 0;
+const noBtn = document.getElementById('no');
+noBtn.onclick = () => {
+  noClicks++;
+  const w = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const h = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  noBtn.style.position = 'absolute';
+  noBtn.style.left = w + 'px';
+  noBtn.style.top = h + 'px';
+  noBtn.style.transform = `scale(${1 + noClicks*0.1})`;
+  if(noClicks>=7){
+    alert("Ekranı kapladın 😜");
+    noBtn.style.left='0'; noBtn.style.top='0'; noBtn.style.width='100vw'; noBtn.style.height='100vh'; noBtn.style.fontSize='3em';
+  }
+};
+
+// Mini soru butonları
+document.getElementById('good').onclick = () => {
+  const msg = document.getElementById('message');
+  msg.style.display = 'block';
+  msg.innerText = 'Ne güzel :)';
+};
+document.getElementById('bad').onclick = () => {
+  const msg = document.getElementById('message');
+  msg.style.display = 'block';
+  msg.innerText = 'WP gel aşkım 💌';
+};
+</script>
+
+</body>
+</html>
